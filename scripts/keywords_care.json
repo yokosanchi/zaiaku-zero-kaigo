@@ -523,5 +523,40 @@
     "category": "介護離職・仕事との両立",
     "target_searcher": "親の介護のために急な出張や宿泊を伴う業務を断らざるを得ず、職場の同僚や上司に対する申し訳なさとキャリア面での不安を感じている会社員",
     "conversion_type": "資料請求"
+  },
+  {
+    "id": "ninchisho-oya-nyuyoku-kyohi-hochi-zaiakukan",
+    "keyword": "認知症 親 入浴拒否 放置 罪悪感 お風呂入れられない",
+    "category": "認知症介護の罪悪感",
+    "target_searcher": "身体的暴言や拒否が酷くて親をお風呂に入れるのを諦めてしまい、衛生面での罪悪感と無力感を抱いている家族介護者",
+    "conversion_type": "訪問介護マッチング"
+  },
+  {
+    "id": "oya-shisetsu-soudan-damatte-kengaku-zaiakukan",
+    "keyword": "親 老人ホーム 相談 親に内緒で見学 罪悪感 勝手に決める",
+    "category": "施設入所の罪悪感",
+    "target_searcher": "本人の猛反対が予想されるため、親に内緒で老人ホームの見学や資料請求を進めていることにろくでなしだと罪悪感を持つ子供",
+    "conversion_type": "資料請求"
+  },
+  {
+    "id": "caremanager-henkou-moushide-zaiakukan",
+    "keyword": "ケアマネジャー 変更 申し出 罪悪感 相性 悪い 申し訳ない",
+    "category": "在宅サービス利用の罪悪感",
+    "target_searcher": "担当ケアマネジャーとの相性が悪く介護方針に不満があるが、変更を伝えるのが気まずく申し訳ないと感じてガマンしている介護者",
+    "conversion_type": "訪問介護マッチング"
+  },
+  {
+    "id": "kaigo-tenkin-kotowaru-zaiakukan-shusse",
+    "keyword": "介護 転勤 断る 罪悪感 出世コース 外れる 職場",
+    "category": "介護離職・仕事との両立",
+    "target_searcher": "親の介護のために会社の転勤や単身赴任の辞令を断り、職場で肩身が狭い思いやキャリア中断の焦りを感じている会社員",
+    "conversion_type": "施設検索"
+  },
+  {
+    "id": "kaigo-isan-souzoku-kiyobun-shukai-zaiakukan",
+    "keyword": "介護 寄与分 主張 罪悪感 相続 兄弟 揉める お金",
+    "category": "家族関係・負担の偏り",
+    "target_searcher": "長年一人で介護を背負ってきたため遺産相続で寄与分を要求したいが、兄弟にお金目当てだと思われるのが怖くて悩む人",
+    "conversion_type": "施設検索"
   }
 ]
