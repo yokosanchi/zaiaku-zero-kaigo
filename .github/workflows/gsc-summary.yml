@@ -26,3 +26,9 @@ jobs:
           GSC_SERVICE_ACCOUNT_KEY: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY }}
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
         run: python scripts/gsc_summary.py
+
+      - name: Debug - long-range check
+        env:
+          GSC_SERVICE_ACCOUNT_KEY: ${{ secrets.GSC_SERVICE_ACCOUNT_KEY }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: python scripts/_debug_gsc_longrange.py
