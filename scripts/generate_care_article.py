@@ -370,6 +370,27 @@ def call_llm(system_prompt: str, messages: list[dict]) -> str:
     import os
     import time
 
+    # The SDK can hand back a raw transport-layer error (connection reset,
+    # "server disconnected", timeout) instead of an APIError when the
+    # network blip happens below the HTTP-response level. It uses httpx or
+    # the httpx2 fork depending on version/install; whichever is present,
+    # its TransportError is the right broad base class to treat as
+    # transient (same as a 5xx) rather than a code bug. Guard each import
+    # individually since only one (or neither) may be installed.
+    transient_transport_errors: list[type[Exception]] = []
+    try:
+        import httpx
+
+        transient_transport_errors.append(httpx.TransportError)
+    except ImportError:
+        pass
+    try:
+        import httpx2
+
+        transient_transport_errors.append(httpx2.TransportError)
+    except ImportError:
+        pass
+
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise GenerationError("GEMINI_API_KEY environment variable is not set")
@@ -403,7 +424,7 @@ def call_llm(system_prompt: str, messages: list[dict]) -> str:
     #     again on the next scheduled run" instead of a hard failure.
     # Any other error (bad request, auth failure, etc.) is not retried.
     max_attempts = 5
-    last_exc: APIError | None = None
+    last_exc: Exception | None = None
     swapped_model = False
     for attempt in range(1, max_attempts + 1):
         try:
@@ -435,6 +456,18 @@ def call_llm(system_prompt: str, messages: list[dict]) -> str:
                 time.sleep(wait_s)
                 continue
             raise GenerationError(f"Gemini API error: {exc}") from exc
+        except tuple(transient_transport_errors) as exc:
+            last_exc = exc
+            if attempt == max_attempts:
+                break
+            wait_s = min(2**attempt, 30)
+            print(
+                f"Gemini API transport error (attempt {attempt}/{max_attempts}): "
+                f"{exc!r}. Retrying in {wait_s}s...",
+                file=sys.stderr,
+            )
+            time.sleep(wait_s)
+            continue
 
     raise LLMRateLimited(f"Gemini temporarily unavailable after {max_attempts} attempts: {last_exc}")
 
