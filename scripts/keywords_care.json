@@ -593,5 +593,40 @@
     "category": "自分を大切にする罪悪感",
     "target_searcher": "介護の強烈なストレスから買い物がやめられず無駄遣いをしてしまい、自分の弱さや自己管理のなさに対して激しい罪悪感を覚えている介護者",
     "conversion_type": "訪問介護マッチング"
+  },
+  {
+    "id": "kaigo-shisetsu-menkai-hindo-herasu-zaiakukan",
+    "keyword": "介護 施設 面会 頻度 減らす 罪悪感 行けない",
+    "category": "施設入所の罪悪感",
+    "target_searcher": "施設に入所させた親への面会頻度を減らしたいが、親に見捨てたと失望される不安や申し訳なさから自分を責めている家族介護者",
+    "conversion_type": "施設検索"
+  },
+  {
+    "id": "ninchishou-oya-seishin-anteizai-fukuyaku-fuyasu-zaiakukan",
+    "keyword": "認知症 親 精神安定剤 服薬 増やす 罪悪感 おとなしくさせる",
+    "category": "認知症介護の罪悪感",
+    "target_searcher": "認知症の親の暴言や興奮に耐えかねて精神科の薬を増やしてもらうことに、薬で強引におとなしくさせているような罪悪感を抱く家族",
+    "conversion_type": "資料請求"
+  },
+  {
+    "id": "fukushiyougu-kaigobeddo-dounyuu-oya-iyagaru-zaiakukan",
+    "keyword": "福祉用具 介護ベッド 導入 親 嫌がる 罪悪感 寝たきり扱い",
+    "category": "在宅サービス利用の罪悪感",
+    "target_searcher": "安全のために介護ベッドや手すりを導入したいが、親から「年寄り扱いするな」と嫌がられ、無理やり環境を変えることに葛藤している家族",
+    "conversion_type": "資料請求"
+  },
+  {
+    "id": "gishin-kaigo-genkai-rikon-kangaeru-zaiakukan",
+    "keyword": "義親 介護 限界 離婚 考える 罪悪感 夫婦関係",
+    "category": "家族関係・負担の偏り",
+    "target_searcher": "義理の親の介護負担や配偶者の非協力さに追い詰められ、離婚が頭をよぎるほど限界を感じつつも、家庭を壊すことへの自己嫌悪に悩む人",
+    "conversion_type": "訪問介護マッチング"
+  },
+  {
+    "id": "kaigo-sutoresu-oya-no-kao-mitakunai-doukyo-zaiakukan",
+    "keyword": "介護 ストレス 親の顔 見たくない 同居 苦痛 罪悪感",
+    "category": "自分を大切にする罪悪感",
+    "target_searcher": "毎日の同居介護による精神的ストレスから親に対して拒絶反応が出てしまい、親の顔すら見たくないと思ってしまう罪悪感に苦しむ介護者",
+    "conversion_type": "施設検索"
   }
 ]
