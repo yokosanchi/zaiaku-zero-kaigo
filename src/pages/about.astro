@@ -1,12 +1,19 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
+import Analytics from '../components/Analytics.astro';
+const siteUrl = 'https://zaiaku-zero-kaigo.yokosanchi.workers.dev';
 ---
 <html lang="ja">
 <head>
-  <BaseHead
-    title="このサイトについて｜罪悪感ゼロ介護"
-    description="家族が全部やる必要はありません。制度とプロに頼って、自分を責めずに済むように。受ける側の当事者が書く、罪悪感ゼロ介護の運営者プロフィールと編集方針。"
-  />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>このサイトについて｜罪悪感ゼロ介護</title>
+  <meta name="description" content="家族が全部やる必要はありません。制度とプロに頼って、自分を責めずに済むように。受ける側の当事者が書く、罪悪感ゼロ介護の運営者プロフィールと編集方針。" />
+  <link rel="canonical" href={`${siteUrl}/about/`} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <Analytics />
 </head>
 <body>
   <header class="site-header">
@@ -54,5 +61,28 @@ import BaseHead from '../components/BaseHead.astro';
       <p class="footer-links"><a href="/">ホーム</a> ／ <a href="/services/">サービス一覧</a> ／ <a href="/about/">このサイトについて</a></p>
     </div>
   </footer>
+  <style>
+    :root { --bg:#fffaf0; --card:#fff; --ink:#3d3128; --muted:#8a7a68; --accent:#c2410c; --accent-soft:#ffedd5; --border:#f0e0cc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.9; }
+    a { color:var(--accent); }
+    .wrap { max-width:800px; margin:0 auto; padding:0 20px; }
+    .site-header { padding:20px 0 8px; }
+    .site-header .wrap { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+    .brand { color:var(--ink); font-family:"Zen Maru Gothic",sans-serif; font-size:1.4rem; font-weight:700; text-decoration:none; }
+    .brand span { color:var(--accent); font-size:1rem; }
+    .nav { display:flex; gap:16px; }
+    .nav a { font-weight:700; text-decoration:none; }
+    main.wrap { padding-top:12px; padding-bottom:48px; }
+    .breadcrumb { color:var(--muted); font-size:.9rem; margin-bottom:8px; }
+    h1 { font-family:"Zen Maru Gothic",sans-serif; font-size:1.8rem; line-height:1.4; margin:8px 0 20px; }
+    section { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px 24px; margin:0 0 20px; }
+    h2 { font-family:"Zen Maru Gothic",sans-serif; font-size:1.25rem; margin:0 0 12px; }
+    p { margin:0 0 1em; }
+    ul { margin:0; padding-left:1.3em; }
+    li { margin-bottom:.6em; }
+    .site-footer { border-top:1px solid var(--border); padding:24px 0 40px; color:var(--muted); font-size:.92rem; }
+    .site-footer p { margin:0 0 .4em; }
+  </style>
 </body>
 </html>
