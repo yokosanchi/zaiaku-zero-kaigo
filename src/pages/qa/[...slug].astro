@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import CareAffiliateBanner from "../../components/CareAffiliateBanner.astro";
 import Logo from "../../components/Logo.astro";
 import Analytics from "../../components/Analytics.astro";
+import { pickRelated } from "../../lib/relatedPosts";
+import CrossSiteCard from "../../components/CrossSiteCard.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -18,16 +20,8 @@ const { Content } = await post.render();
 const cleanTitle = (title: string) =>
   title.replace(/(?:\s*【[^】]*】)+\s*$/, "").trim();
 
-const relatedPosts = (
-  await getCollection("blog", ({ data }) => !data.draft)
-)
-  .filter(
-    (candidate) =>
-      candidate.data.category === post.data.category &&
-      candidate.slug !== post.slug
-  )
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+const relatedPosts = pickRelated(post, await getCollection("blog", ({ data }) => !data.draft));
+const isDoubleCareArticle = post.slug === "double-care-kodomo-yusen-zaakukan";
 ---
 
 <!doctype html>
@@ -59,8 +53,8 @@ const relatedPosts = (
         <CareAffiliateBanner conversionType={post.data.conversion_type} />
         {
           relatedPosts.length > 0 && (
-            <section class="related" aria-label="関連記事">
-              <h2>同じカテゴリの関連記事</h2>
+            <section class="related" aria-label="近い悩みの記事">
+              <h2>近い悩みの記事</h2>
               <ul class="related-list">
                 {relatedPosts.map((related) => (
                   <li>
@@ -74,6 +68,7 @@ const relatedPosts = (
             </section>
           )
         }
+        {isDoubleCareArticle && <CrossSiteCard />}
       </main>
 
       <footer class="site-footer">
@@ -247,3 +242,4 @@ const relatedPosts = (
     background: #7c4a12;
   }
 </style>
+
