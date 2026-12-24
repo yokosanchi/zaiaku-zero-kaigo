@@ -5,6 +5,14 @@ import Logo from "../../components/Logo.astro";
 import Analytics from "../../components/Analytics.astro";
 import { pickRelated } from "../../lib/relatedPosts";
 import CrossSiteCard from "../../components/CrossSiteCard.astro";
+import
+Eyecatch
+from
+"../../components/Eyecatch.astro";
+import
+{eyecatchUrl}
+from
+"../../lib/eyecatch.mjs";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -31,6 +39,10 @@ const isDoubleCareArticle = post.slug === "double-care-kodomo-yusen-zaakukan";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{post.data.title}</title>
     <meta name="description" content={post.data.description} />
+    <meta
+    property="og:image"
+    content={eyecatchUrl(post.data.category,post.slug,1200)}
+    />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap"
@@ -46,6 +58,12 @@ const isDoubleCareArticle = post.slug === "double-care-kodomo-yusen-zaakukan";
         ← お悩み一覧に戻る
       </a>
       <p class="question-label">{post.data.category}</p>
+      <Eyecatch
+      category={post.data.category}
+      slug={post.slug}
+      title={cleanTitle(post.data.title)}
+      variant="hero"
+      />
       <main>
         <article>
           <Content />
@@ -60,6 +78,11 @@ const isDoubleCareArticle = post.slug === "double-care-kodomo-yusen-zaakukan";
                   <li>
                     <a class="related-card" href={`/qa/${related.slug}/`}>
                       <span>{cleanTitle(related.data.title)}</span>
+                      <Eyecatch
+                      category={related.data.category}
+                      slug={related.slug}
+                      title={cleanTitle(related.data.title)}
+                      />
                       <span class="related-cta">回答を見る →</span>
                     </a>
                   </li>
