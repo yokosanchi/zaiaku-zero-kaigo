@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import Logo from "../components/Logo.astro";
+import Logo from "../components/Logo.astro"; import { cleanClaim } from "../lib/mid-image.mjs";
 import Analytics from "../components/Analytics.astro";
 import
 Eyecatch
@@ -169,7 +169,7 @@ const latestDateLabel = latestPost ? jstDateLabel.format(latestPost.data.pubDate
                   {posts
                     .filter((post) => post.data.category === category)
                     .map((post) => (
-                      <li data-search={`${cleanTitle(post.data.title)} ${post.data.title} ${post.data.keyword} ${post.data.description} ${post.data.category}`.toLowerCase()}>
+                      <li data-search={`${cleanTitle(post.data.title)} ${post.data.title} ${post.data.keyword} ${cleanClaim(post.data.description)} ${post.data.category}`.toLowerCase()}>
                         <a
                           class="qa-card"
                           style={`border-left-color: ${meta.color}`}
@@ -183,7 +183,7 @@ const latestDateLabel = latestPost ? jstDateLabel.format(latestPost.data.pubDate
                             {isNewToday(post) && <span class="new-badge">NEW</span>}
                             {cleanTitle(post.data.title)}
                           </span>
-                          <span class="desc">{post.data.description}</span>
+                          <span class="desc">{cleanClaim(post.data.description)}</span>
                           <span class="cta" style={`color: ${meta.color}`}>
                             回答を見る →
                           </span>
