@@ -1,9 +1,9 @@
 ---
 import { eyecatchUrl } from '../lib/eyecatch.mjs';
-const { category, slug, title, variant = 'card' } = Astro.props;
+const { category, slug, title, variant = 'card', src } = Astro.props;
 const w = variant === 'hero' ? 1200 : 640;
 ---
-<img class={`eye eye-${variant}`} src={eyecatchUrl(category, slug, w)} alt={title} width={w} height={variant === 'hero' ? 675 : 360} loading={variant === 'hero' ? 'eager' : 'lazy'} decoding="async" />
+<img class={`eye eye-${variant}`} src={src || eyecatchUrl(category, slug, w)} alt={title} width={w} height={variant === 'hero' ? 675 : 360} loading={variant === 'hero' ? 'eager' : 'lazy'} decoding="async" />
 <style>
   .eye { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
   .eye-card { border-radius: 12px; margin-bottom: 12px; }
