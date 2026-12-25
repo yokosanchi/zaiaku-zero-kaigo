@@ -26,20 +26,20 @@ type OfferContent = {
 
 const OFFERS: Record<string, OfferContent> = {
   施設検索: {
-    heading: "入所できる施設を無料で探す",
-    body: "希望条件に合う介護施設を専門相談員が無料でご案内します。空き状況の確認や見学の同行手配も可能です。",
-    ctaLabel: "施設を無料で探してみる",
-    ctaHref: "#facility-search",
+    heading: "入所できる施設の相談先を探す",
+    body: "施設探しの相談先や、空き状況・見学の確認方法をまとめたページをご案内します。料金や条件は各サービス・施設の公式情報でご確認ください。",
+    ctaLabel: "相談先・サービス一覧を見る",
+    ctaHref: "/services/",
   },
   資料請求: {
-    heading: "関連サービスの資料を無料請求",
-    body: "気になったサービスの詳しい資料を、まとめて無料でお取り寄せいただけます。比較検討にお役立てください。",
-    ctaLabel: "無料で資料をもらう",
-    ctaHref: "#document-request",
+    heading: "関連サービスの資料・相談先",
+    body: "気になったサービスの資料や相談先をまとめたページです。料金や条件は各サービスの公式情報でご確認ください。",
+    ctaLabel: "相談先・サービス一覧を見る",
+    ctaHref: "/services/",
   },
   訪問介護マッチング: {
     heading: "介護保険では対応できない部分も、プロに頼れます",
-    body: "24時間365日対応、オーダーメイドの介護保険外サービス「イチロウ」。時間や回数の制約なく、あなたやご家族に合った形で介護のプロに任せられます。（対応エリア：東京都・神奈川県・千葉県・埼玉県・愛知県の一部）",
+    body: "24時間365日対応と案内されている、オーダーメイドの介護保険外サービス「イチロウ」。対応条件は公式情報でご確認ください。あなたやご家族に合った形で介護のプロに任せられます。（対応エリア：東京都・神奈川県・千葉県・埼玉県・愛知県の一部）",
     ctaLabel: "イチロウの詳細を見る",
     ctaHref: "https://px.a8.net/svt/ejp?a8mat=4BCH7Q+2LH4AQ+54PG+5YRHE",
     sponsored: true,
@@ -49,9 +49,9 @@ const OFFERS: Record<string, OfferContent> = {
 
 const DEFAULT_OFFER: OfferContent = {
   heading: "介護の相談窓口を探す",
-  body: "お一人で抱え込まず、まずは無料で相談できる窓口をご案内します。",
+  body: "お一人で抱え込まず、まずは相談できる窓口をご案内します。料金や条件は各窓口の公式情報でご確認ください。",
   ctaLabel: "相談窓口を見てみる",
-  ctaHref: "#care-consultation",
+  ctaHref: "/services/",
 };
 
 const offer = OFFERS[conversionType] ?? DEFAULT_OFFER;
@@ -60,7 +60,7 @@ const offer = OFFERS[conversionType] ?? DEFAULT_OFFER;
 {
   isEnabled && (
     <aside class="care-affiliate-banner" data-conversion-type={conversionType}>
-      {offer.sponsored && <span class="care-affiliate-banner__pr">PR</span>}
+      {offer.sponsored && <span class="care-affiliate-banner__pr">PR・広告</span>}
       <p class="care-affiliate-banner__heading">{offer.heading}</p>
       <p class="care-affiliate-banner__body">{offer.body}</p>
       <a
@@ -101,7 +101,7 @@ const offer = OFFERS[conversionType] ?? DEFAULT_OFFER;
     border-radius: 0.3rem;
     background: #8f5a26;
     color: #fff;
-    font-size: 0.72rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.05em;
   }
