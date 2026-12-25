@@ -663,5 +663,40 @@
     "category": "在宅サービス利用の罪悪感",
     "target_searcher": "ほんの少し目を離した隙に親が転倒して骨折してしまい、「自分が目を離さなければ」と自分の注意不足を強く責めて罪悪感を感じている在宅介護者",
     "conversion_type": "訪問介護マッチング"
+  },
+  {
+    "id": "oya-shisetsu-jikka-baikyaku-zaiakukan",
+    "keyword": "親 施設入所 実家 売却 費用 罪悪感 勝手に処分",
+    "category": "施設入所の罪悪感",
+    "target_searcher": "親の施設入所費用を捻出するために実家を売却・処分することになり、親の思い出の家を奪ってしまうようで強い申し訳なさを感じている介護者",
+    "conversion_type": "施設検索"
+  },
+  {
+    "id": "houmonkaigo-helper-besshitsu-yasumu-zaiakukan",
+    "keyword": "訪問介護 ヘルパー 作業中 自分 別室 休日 罪悪感 休む",
+    "category": "在宅サービス利用の罪悪感",
+    "target_searcher": "訪問ヘルパーに介護や家事を頼んでいる間、同じ家の中にいながら自分は別室で休んだり寝たりすることに罪悪感・後ろめたさを覚える家族介護者",
+    "conversion_type": "訪問介護マッチング"
+  },
+  {
+    "id": "ninchishou-oya-okane-kanri-ozukai-zaiakukan",
+    "keyword": "認知症 親 お金 管理 お小遣い制 罪悪感 取り上げる",
+    "category": "認知症介護の罪悪感",
+    "target_searcher": "認知症の親の無駄遣いや防犯のために通帳や財布を管理し、お小遣い制にしたものの「親の自由や尊厳を奪ってしまった」と自己嫌悪に陥っている子供",
+    "conversion_type": "資料請求"
+  },
+  {
+    "id": "kaigo-seishain-yameru-part-henkou-zaiakukan",
+    "keyword": "介護 正社員 辞める パート 変更 収入減 罪悪感",
+    "category": "介護離職・仕事との両立",
+    "target_searcher": "介護と仕事を両立できず正社員から非正規・パートへ働き方を落としたことで、自分のキャリア損失や世帯収入減少に対して罪悪感を抱く介護者",
+    "conversion_type": "資料請求"
+  },
+  {
+    "id": "kaigochu-biyouin-massage-iku-zaiakukan",
+    "keyword": "介護中 美容院 マッサージ 行く 罪悪感 自分の贅沢",
+    "category": "自分を大切にする罪悪感",
+    "target_searcher": "親を置いて自分の美容院やマッサージなどのリフレッシュに出かけることに対し、「苦しんでいる親を置いて贅沢をしている」と感じてしまう介護者",
+    "conversion_type": "資料請求"
   }
 ]
