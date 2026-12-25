@@ -15,7 +15,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
 
 const cleanTitle = (title: string) =>
   title.replace(/(?:\s*【[^】]*】)+\s*$/, "").trim();
-const categoryCount = (category: string) =>
+import { assignEyecatches } from "../lib/eyecatch.mjs"; const orderedPosts = categories.flatMap((category) => posts.filter((post) => post.data.category === category)); const cardImages = assignEyecatches(orderedPosts.map((post) => ({ category: post.data.category, slug: post.slug })), 640); const cardImageBySlug = Object.fromEntries(orderedPosts.map((post, i) => [post.slug, cardImages[i]])); const categoryCount = (category: string) =>
   posts.filter((p) => p.data.category === category).length;
 
 type CategoryMeta = { icon: string; color: string; bg: string; slug: string };
@@ -177,7 +177,7 @@ const latestDateLabel = latestPost ? jstDateLabel.format(latestPost.data.pubDate
 >                          <Eyecatch
                           category={post.data.category}
                           slug={post.slug}
-                          title={cleanTitle(post.data.title)}/>
+                          title={cleanTitle(post.data.title)} src={cardImageBySlug[post.slug]} />
                          
                           <span class="q">
                             {isNewToday(post) && <span class="new-badge">NEW</span>}
