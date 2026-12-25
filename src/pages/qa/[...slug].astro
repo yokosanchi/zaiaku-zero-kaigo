@@ -29,7 +29,7 @@ const cleanTitle = (title: string) =>
   title.replace(/(?:\s*【[^】]*】)+\s*$/, "").trim();
 
 const relatedPosts = pickRelated(post, await getCollection("blog", ({ data }) => !data.draft));
-const isDoubleCareArticle = post.slug === "double-care-kodomo-yusen-zaakukan";
+import { assignEyecatches } from "../../lib/eyecatch.mjs"; const relatedImages = assignEyecatches(relatedPosts.map((related) => ({ category: related.data.category, slug: related.slug })), 640, [eyecatchUrl(post.data.category, post.slug, 1200), eyecatchUrl(post.data.category, post.slug, 1200, 1)]); const relatedImageBySlug = Object.fromEntries(relatedPosts.map((related, i) => [related.slug, relatedImages[i]])); const isDoubleCareArticle = post.slug === "double-care-kodomo-yusen-zaakukan";
 ---
 
 <!doctype html>
@@ -81,7 +81,7 @@ const isDoubleCareArticle = post.slug === "double-care-kodomo-yusen-zaakukan";
                       <Eyecatch
                       category={related.data.category}
                       slug={related.slug}
-                      title={cleanTitle(related.data.title)}
+                      title={cleanTitle(related.data.title)} src={relatedImageBySlug[related.slug]}
                       />
                       <span class="related-cta">回答を見る →</span>
                     </a>
