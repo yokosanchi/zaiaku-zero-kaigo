@@ -35,7 +35,7 @@ export function assignEyecatches(items, width = 640, excludeUrls = []) {
         if (!used.has(candidate)) id = candidate;
       }
     }
-    if (!id) { const recent = [...used].slice(-12); used.clear(); recent.forEach((x) => used.add(x)); for (let i = 0; i < pool.length && !id; i++) { const c = pool[(start + i) % pool.length]; if (!used.has(c)) id = c; } } id = id || pool[start];
+    if (!id) { const recent = [...used].slice(-12); used.clear(); recent.forEach((x) => used.add(x)); for (let i = 0; i < FALLBACK.length && !id; i++) { const c = FALLBACK[(hash(slug) + i) % FALLBACK.length]; if (!used.has(c)) id = c; } } id = id || pool[start];
     used.add(id);
     return url(id, width);
   });
