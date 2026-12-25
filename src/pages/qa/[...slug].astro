@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import CareAffiliateBanner from "../../components/CareAffiliateBanner.astro";
 import Logo from "../../components/Logo.astro";
 import Analytics from "../../components/Analytics.astro";
-import { pickRelated } from "../../lib/relatedPosts";
+import { pickRelated } from "../../lib/relatedPosts"; import { cleanClaim } from "../../lib/mid-image.mjs";
 import CrossSiteCard from "../../components/CrossSiteCard.astro";
 import
 Eyecatch
@@ -38,7 +38,7 @@ const isDoubleCareArticle = post.slug === "double-care-kodomo-yusen-zaakukan";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{post.data.title}</title>
-    <meta name="description" content={post.data.description} />
+    <meta name="description" content={cleanClaim(post.data.description)} />
     <meta
     property="og:image"
     content={eyecatchUrl(post.data.category,post.slug,1200)}
@@ -57,7 +57,7 @@ const isDoubleCareArticle = post.slug === "double-care-kodomo-yusen-zaakukan";
         <Logo size={28} />
         ← お悩み一覧に戻る
       </a>
-      <p class="question-label">{post.data.category}</p>
+      <p class="question-label">{post.data.category}</p><div style="font-size:1rem;line-height:1.7;background:#fff3e0;border:1px solid #e8b26a;border-radius:12px;padding:12px 16px;margin:12px 0;"><strong>PR・広告:</strong> この記事には広告・アフィリエイトリンクを含む場合があります。運営者は医療・介護の専門家ではなく、内容は一般情報で、個別の診断・治療・要介護判定ではありません。判断が必要な場合は医師・地域包括支援センター・ケアマネジャー・自治体窓口等にご相談ください。制度・料金・手続きの最新情報は<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/index.html" target="_blank" rel="noopener">厚生労働省など公式サイト</a>でご確認ください。</div>
       <Eyecatch
       category={post.data.category}
       slug={post.slug}
