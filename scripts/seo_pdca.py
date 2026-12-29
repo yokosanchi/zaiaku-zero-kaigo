@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SEO PDCA for the caregiving site (adapted from zaiaku-zero-ikuji seo-pdca).
 
-Reads Google Search Console data for /blog/<slug>/ pages (last 28 days),
+Reads Google Search Console data for /qa/<slug>/ pages (last 28 days),
 picks articles with enough impressions but weak CTR / position 4-20, asks
 Gemini for improved title/description, and edits ONLY those frontmatter
 fields in src/content/blog/*.md. The workflow then opens a PR for human
@@ -69,7 +69,7 @@ def candidates(rows):
     pages = defaultdict(lambda: {"clicks": 0, "impressions": 0, "pos": 0.0, "queries": []})
     for r in rows:
         page, query = r["keys"][0], r["keys"][1]
-        m = re.match(r"^/blog/([^/]+)/?$", urlparse(page).path)
+        m = re.match(r"^/qa/([^/]+)/?$", urlparse(page).path)
         if not m:
             continue
         p = pages[m.group(1)]
@@ -162,7 +162,7 @@ def main():
         write_summary(header + f"Search Console unavailable ({e}); no changes proposed.\n")
         return 0
     cands, total_imp = candidates(rows)
-    period = f"Period: {start} to {end} / blog impressions: {total_imp}\n\n"
+    period = f"Period: {start} to {end} / article (/qa/) impressions: {total_imp}\n\n"
     if not cands:
         write_summary(header + period + (
             "No article met the improvement threshold "
