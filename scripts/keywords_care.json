@@ -698,5 +698,40 @@
     "category": "自分を大切にする罪悪感",
     "target_searcher": "親を置いて自分の美容院やマッサージなどのリフレッシュに出かけることに対し、「苦しんでいる親を置いて贅沢をしている」と感じてしまう介護者",
     "conversion_type": "資料請求"
+  },
+  {
+    "id": "youkaigo-1-oya-shisetsu-zaakukan",
+    "keyword": "要介護1 親 施設 入所 罪悪感 まだ早い 贅沢",
+    "category": "施設入所の罪悪感",
+    "target_searcher": "要介護度が低い（要介護1〜2）親を施設に入れることに「まだ自宅で診られるのではないか」「楽をしようとしているのではないか」と罪悪感を抱いている家族介護者。",
+    "conversion_type": "施設検索"
+  },
+  {
+    "id": "ninchitou-oya-uso-awaseru-zaakukan",
+    "keyword": "認知症 親 嘘をつく 合わせる 罪悪感 騙している 自己嫌悪",
+    "category": "認知症介護の罪悪感",
+    "target_searcher": "認知症の親の辻褄が合わない発言や妄想に対し、否定せず嘘をついて会話を合わせる対応を続ける中で、「親を騙している」と罪悪感や自己嫌悪を感じている介護者。",
+    "conversion_type": "資料請求"
+  },
+  {
+    "id": "donichi-kaigo-helper-tanomu-zaakukan",
+    "keyword": "土日 介護ヘルパー 頼む 罪悪感 休日 自分の時間 優先",
+    "category": "在宅サービス利用の罪悪感",
+    "target_searcher": "平日だけでなく土日や祝日までヘルパーを利用して自分のリフレッシュ時間を確保することに対し、「休日まで他人に任せて親に申し訳ない」と感じている家族介護者。",
+    "conversion_type": "訪問介護マッチング"
+  },
+  {
+    "id": "kaigokyugyo-2kaime-shokuba-moushiwake-nai",
+    "keyword": "介護休業 2回目 取得 職場 申し訳ない 罪悪感 居づらい",
+    "category": "介護離職・仕事との両立",
+    "target_searcher": "親の症状悪化に伴い2回目の介護休業を取得しようとしているが、同僚への業務負担増加や職場の目線に対して強い罪悪感と申し訳なさを抱えている会社員。",
+    "conversion_type": "資料請求"
+  },
+  {
+    "id": "jitsuin-kaigo-otto-hiyou-futan-zaakukan",
+    "keyword": "実親 介護 夫 費用 負担させる 罪悪感 旦那の給料",
+    "category": "家族関係・負担の偏り",
+    "target_searcher": "自分の実親の介護費用や施設代を夫の収入（世帯会計）から出してもらっていることに対し、夫への申し訳なさや肩身の狭さを感じている妻。",
+    "conversion_type": "施設検索"
   }
 ]
