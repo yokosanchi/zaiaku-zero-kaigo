@@ -41,7 +41,7 @@ const metaFor = (category: string): CategoryMeta =>
     slug: encodeURIComponent(category),
   };
 
-const latestPost = posts[0];
+const recentPosts = posts.slice(0, 3); const recentCardImages = assignEyecatches(recentPosts.map((post) => ({ category: post.data.category, slug: post.slug })), 640, cardImages.slice(0, 6)); const latestPost = posts[0];
 const jstDateKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" });
 const jstDateLabel = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
@@ -162,7 +162,7 @@ const latestDateLabel = latestPost ? jstDateLabel.format(latestPost.data.pubDate
           )
         }
         {
-          categories.map((category) => {
+          recentPosts.length > 0 ? (<section class="category recent" aria-labelledby="recent-heading"><h2 id="recent-heading"><span class="icon-badge" style="background: #ece7f3"><span class="icon">🆕</span></span>さいきん届いた記事</h2><ul class="qa-list">{recentPosts.map((post, index) => (<li><a class="qa-card" style={`border-left-color: ${metaFor(post.data.category).color}`} href={`/qa/${post.slug}/`}><Eyecatch category={post.data.category} slug={post.slug} title={cleanTitle(post.data.title)} src={recentCardImages[index]} /><span class="q">{cleanTitle(post.data.title)}</span><p class="desc">{jstDateLabel.format(post.data.pubDate)} ・ {post.data.category}</p><span class="cta">回答を見る →</span></a></li>))}</ul></section>) : null} {categories.map((category) => {
             const meta = metaFor(category);
             return (
               <section class="category" id={meta.slug}>
