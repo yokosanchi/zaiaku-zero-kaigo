@@ -9,7 +9,7 @@ that pass (id format, no duplicates, allowed category/conversion_type) back
 to keywords_care.json, and picks one of those instead -- so the pipeline
 never runs out of topics without human intervention. Either way, it then
 generates the article body with an LLM, runs it through deterministic YMYL
-guardrails, retries once with feedback on failure, and writes the validated
+guardrails, retries with feedback (up to MAX_ATTEMPTS attempts) with feedback on failure, and writes the validated
 article (plus a deterministically-appended references + disclaimer section)
 to src/content/blog/{id}.md.
 """
@@ -33,7 +33,7 @@ MIN_CHARS = 2500
 MAX_CHARS = 4500
 MIN_H2 = 2
 MAX_H2 = 7
-MAX_ATTEMPTS = 2  # 1 initial generation + 1 feedback-driven retry
+TARGET_MIN_CHARS = 3000; TARGET_MAX_CHARS = 3800; MAX_ATTEMPTS = 4  # prompt target narrower than MIN/MAX_CHARS; 1 initial + 3 feedback retries
 
 # 医療的・断定的な表現。YMYL領域での過度な断定・誤解を招く表現を禁止する。
 FORBIDDEN_PHRASES = [
@@ -329,7 +329,7 @@ def build_system_prompt() -> str:
   title, description, pubDate, keyword, category, target_searcher, conversion_type
 - Frontmatterの直後、本文の先頭に「# 」で始まるH1見出しを1つだけ記載すること(記事タイトル)。
 - 本文中に「## 」で始まるH2見出しを4〜6個使い、論理的なセクション構成にすること。「よくある質問」「周囲の人ができること」のような付け足し的なセクションを増やして見出し数を水増ししないこと。1つ1つのセクションにしっかり内容を持たせ、細切れの箇条書きの寄せ集めにしないこと。
-- 本文(Frontmatterを除く)の文字数は日本語で2500文字〜4500文字の範囲に収めること。
+- 本文(Frontmatterを除く)の文字数は日本語で3000文字〜3800文字を目標とし(目安3400文字)、4500文字を絶対に超えないこと。長くなりそうな場合は各セクションを短くし、文字数を数えながら書くこと。
 - 免責事項や地域包括支援センターへの相談を促す文言は自動的に別途付与されるため、本文の最後に自分で書く必要はない。
 """
 
@@ -353,7 +353,7 @@ def build_retry_prompt(errors: list[str]) -> str:
 
 {bullet_errors}
 
-修正版は必ずFrontmatterから始まる完全なMarkdown文書として出力してください。
+文字数エラーの場合は微調整で済ませず、段落単位で大胆に削る/加筆し、本文を3000〜3800文字に収めること。修正版は必ずFrontmatterから始まる完全なMarkdown文書として出力してください。
 """
 
 
@@ -521,7 +521,7 @@ def evaluate_article(raw: str) -> tuple[bool, list[str], dict | None, str]:
     char_count = len(body.strip())
     if not (MIN_CHARS <= char_count <= MAX_CHARS):
         errors.append(
-            f"本文の文字数が範囲外です: {char_count}文字（許容範囲: {MIN_CHARS}〜{MAX_CHARS}文字）"
+            f"本文の文字数が範囲外です: {char_count}文字（許容範囲: {MIN_CHARS}〜{MAX_CHARS}文字）。次回は微調整で済ませず、本文を{TARGET_MIN_CHARS}〜{TARGET_MAX_CHARS}文字に収めること（目安3400文字まで少なくとも{abs(char_count - 3400)}文字分の増減が必要）"
         )
 
     passed = len(errors) == 0
