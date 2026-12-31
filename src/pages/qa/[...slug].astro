@@ -158,6 +158,9 @@ import { assignEyecatches } from "../../lib/eyecatch.mjs"; const relatedImages =
     font-size: 1.06rem;
     line-height: 2;
   }
+  :global(img){max-width:100%;height:auto;}
+  :global(table){display:block;max-width:100%;overflow-x:auto;}
+  :global(a){overflow-wrap:anywhere;}
 
   article :global(h1) {
     font-family: "Zen Maru Gothic", system-ui, sans-serif;
