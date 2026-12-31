@@ -2,31 +2,33 @@
 // A8「イチロウ」PR枠（300×250バナーを1枠だけ）。
 // 表示条件は src/pages/qa/[...slug].astro 側で一元管理する（介護JJと重ねない）。
 // 紹介文は記事ごとに slug で出し分けられる。現在は夜間訪問介護の記事だけを
-// 「悩み→保険内では足りない場面→解決の選択肢」の流れにし、他記事は従来文のまま。
+// 短くし、最初の一文で何をするサービスか分かる形にしている。他記事は従来文のまま。
 // 対象地域は実対応エリアのみを書く。初回無料キャンペーンには触れない。
 interface Props {
   slug?: string;
 }
 const { slug = '' } = Astro.props;
 
-type PrCopy = { title: string; body: string };
+type PrCopy = { title: string; body: string; area: string };
 
 const copyBySlug: Record<string, PrCopy> = {
   'yakan-houmonkaigo-helper-zaakukan': {
-    title: '【PR】夜間の見守りを、家族だけで担わないという選択肢',
-    body: '夜中に何度も起きる介護が続くと、家族の睡眠や翌日の生活にも影響が出やすくなります。介護保険の訪問介護は、深夜・早朝の対応や長時間の見守りが地域や事業所によって限られる場合があります。イチロウは介護保険外のオーダーメイド介護で、夜間の見守りやトイレ介助のサポートなど、夜の時間帯に必要な関わりを相談できます。家族が眠る時間を確保する方法の一つとしてご覧ください。',
+    title: '【PR】夜だけ、介護のプロに来てもらう。',
+    body: 'イチロウは介護保険外で、夜間の見守りやトイレ介助を頼めるサービスです。家族が眠る時間を確保したいときに。',
+    area: '対象地域：東京都、神奈川県（一部）、千葉県（一部）、埼玉県（一部）、愛知県（名古屋市と一部）',
   },
 };
 
 const copy: PrCopy = copyBySlug[slug] ?? {
   title: '[PR] 介護保険だけでは足りないとき、家族が少し休むための選択肢',
   body: '通院の付き添いや夜間の見守り、退院直後の手伝いなど、決まった時間だけでは収まらない介護もあります。イチロウは介護保険外のオーダーメイド介護サービスで、家族の都合に合わせた頼み方を相談できます。まずは無料で問い合わせ、対応できるか確認してみてください。',
+  area: '対象地域：東京都、神奈川県（一部）、千葉県（一部）、埼玉県（一部）、愛知県（名古屋市と一部）です。対応エリア外では利用できないため、先に確認をお願いします。',
 };
 ---
 <aside class="ichirou-pr" aria-label="PR">
   <p class="ichirou-pr__title">{copy.title}</p>
   <p class="ichirou-pr__body">{copy.body}</p>
-  <p class="ichirou-pr__area">対象地域：東京都、神奈川県（一部）、千葉県（一部）、埼玉県（一部）、愛知県（名古屋市と一部）です。対応エリア外では利用できないため、先に確認をお願いします。</p>
+  <p class="ichirou-pr__area">{copy.area}</p>
   <p class="ichirou-pr__banner">
     <a href="https://px.a8.net/svt/ejp?a8mat=4BCH7Q+2LH4AQ+54PG+5ZMCH" rel="nofollow"><img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=260922662157&wid=003&eno=01&mid=s00000023938001006000&mc=1"></a><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BCH7Q+2LH4AQ+54PG+5ZMCH" alt="">
   </p>
