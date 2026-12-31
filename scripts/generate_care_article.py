@@ -564,7 +564,7 @@ def generate_article(keyword: dict) -> str:
             frontmatter.setdefault("keyword", keyword["keyword"])
             frontmatter.setdefault("category", keyword["category"])
             frontmatter.setdefault("target_searcher", keyword["target_searcher"])
-            frontmatter.setdefault("conversion_type", keyword["conversion_type"])
+            frontmatter.setdefault("conversion_type", keyword["conversion_type"]); frontmatter["kaigo_jj_pr"] = bool(re.search(r"転職|正社員.{0,6}(?:戻|復帰)|収入.{0,8}戻", keyword["keyword"])); frontmatter["ichirou_pr"] = (not frontmatter["kaigo_jj_pr"]) and bool(re.search(r"休息|息抜き|レスパイト|両立|通院.{0,4}付き添い|病院.{0,4}付き添い|外出付き添い|夜間.{0,4}(?:見守り|訪問|介護)|退院|保険外|自費.{0,6}(?:介護|訪問|ヘルパー|付き添い)|介護保険.{0,6}足りない|限度額.{0,6}足りない|急に介護|急な介護", keyword["keyword"]))  # A8 PR枠フラグ: 介護JJ優先で重ねない。表示はテンプレート側のみ（本文に広告を書かない）
             frontmatter["pubDate"] = pub_date
             final_body = append_disclaimer(body, keyword["category"])
             return assemble_markdown(frontmatter, final_body)
