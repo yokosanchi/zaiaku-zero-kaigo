@@ -67,7 +67,7 @@ import { assignEyecatches } from "../../lib/eyecatch.mjs"; const relatedImages =
       <main>
         <article>
           <Content />
-        </article> {showKaigoJJPr && <KaigoJJPrBox />} {showIchirouPr && <IchirouPrBox />}
+        </article> {showKaigoJJPr && <KaigoJJPrBox />} {showIchirouPr && <IchirouPrBox slug={post.slug} />}
         <CareAffiliateBanner conversionType={post.data.conversion_type} />
         {
           relatedPosts.length > 0 && (
