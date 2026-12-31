@@ -1,0 +1,28 @@
+---
+// A8「介護JJ」PR枠（300×250バナーを1枠だけ）。
+// 表示条件は src/pages/qa/[...slug].astro 側で一元管理する:
+// 対象3記事のslug、または生成時に付く kaigo_jj_pr フラグのときだけ。
+// 記事本文Markdownには広告コードを書かない（二重表示防止）。
+---
+<aside class="kaigo-jj-pr" aria-label="PR">
+  <p class="kaigo-jj-pr__title">【PR】介護・福祉・医療の資格をお持ちで、正社員として働きたい方へ</p>
+  <p class="kaigo-jj-pr__body">家族の介護と仕事の両立に悩むなかで、働く場所そのものを見直したいと考える方もいます。資格を活かして正社員で働くことを希望する方向けの転職支援サービス「介護JJ」では、新規会員登録を受け付けています。対象は、介護・福祉・医療の資格を持ち、正社員での就業を希望する方です。条件に当てはまる方だけ、内容を確認してみてください。</p>
+  <p class="kaigo-jj-pr__banner">
+    <a href="https://px.a8.net/svt/ejp?a8mat=4BCH7Q+30YE0Y+2YJA+TSYJL" rel="nofollow">
+      <img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=260922662183&wid=003&eno=01&mid=s00000013807005006000&mc=1"></a>
+    <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BCH7Q+30YE0Y+2YJA+TSYJL" alt="">
+  </p>
+</aside>
+<style>
+  .kaigo-jj-pr {
+    margin: 2.5rem 0;
+    padding: 1.25rem;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 12px;
+    background: var(--surface-2, #f7f7f7);
+  }
+  .kaigo-jj-pr__title { margin: 0 0 0.75rem; font-weight: 700; line-height: 1.6; }
+  .kaigo-jj-pr__body { margin: 0 0 1rem; line-height: 1.8; }
+  .kaigo-jj-pr__banner { margin: 0; text-align: center; }
+  .kaigo-jj-pr__banner img { max-width: 100%; height: auto; }
+</style>
