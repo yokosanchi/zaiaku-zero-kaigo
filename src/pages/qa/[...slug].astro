@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import CareAffiliateBanner from "../../components/CareAffiliateBanner.astro";
+import CareAffiliateBanner from "../../components/CareAffiliateBanner.astro"; import KaigoJJPrBox from "../../components/KaigoJJPrBox.astro"; import IchirouPrBox from "../../components/IchirouPrBox.astro";
 import Logo from "../../components/Logo.astro";
 import Analytics from "../../components/Analytics.astro";
 import { pickRelated } from "../../lib/relatedPosts"; import { cleanClaim } from "../../lib/mid-image.mjs";
@@ -23,9 +23,9 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await post.render(); const showKaigoJJPr = post.data.kaigo_jj_pr || ["kaigo-tenshoku-shunyu-sagaru-kazoku-zaoaku-kan", "kaigo-seishain-yameru-part-henkou-zaiakukan", "kaigo-shigoto-ryouritsu-genkai-yameru-mae-ni"].includes(post.slug);
 
-const cleanTitle = (title: string) =>
+const showIchirouPr = !showKaigoJJPr && (post.data.ichirou_pr || ["kaigo-jihi-houmonkaigo-tanomu-zaakukan", "kaigo-ikinuki-dekinai-zaiakukan-nakusu-houhou", "yakan-houmonkaigo-helper-zaakukan", "kaigochu-ryoko-iku-zaiakukan-oya-o-oite", "roken-taisho-kigen-zitaku-modosenai-zaakukan"].includes(post.slug)); const cleanTitle = (title: string) =>
   title.replace(/(?:\s*【[^】]*】)+\s*$/, "").trim();
 
 const relatedPosts = pickRelated(post, await getCollection("blog", ({ data }) => !data.draft));
@@ -67,7 +67,7 @@ import { assignEyecatches } from "../../lib/eyecatch.mjs"; const relatedImages =
       <main>
         <article>
           <Content />
-        </article>
+        </article> {showKaigoJJPr && <KaigoJJPrBox />} {showIchirouPr && <IchirouPrBox />}
         <CareAffiliateBanner conversionType={post.data.conversion_type} />
         {
           relatedPosts.length > 0 && (
