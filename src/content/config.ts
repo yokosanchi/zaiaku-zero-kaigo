@@ -11,6 +11,10 @@ const blog = defineCollection({
     target_searcher: z.string(),
     conversion_type: z.string(),
     draft: z.boolean().optional().default(false),
+    // Set only by scripts/generate_care_article.py for job-change /
+    // return-to-full-time / restore-income topics; renders the
+    // 介護JJ PR box in src/pages/qa/[...slug].astro.
+    kaigo_jj_pr: z.boolean().optional().default(false),
   }),
 });
 
