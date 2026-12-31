@@ -73,6 +73,7 @@ import { assignEyecatches } from "../../lib/eyecatch.mjs"; const relatedImages =
           relatedPosts.length > 0 && (
             <section class="related" aria-label="近い悩みの記事">
               <h2>近い悩みの記事</h2>
+<p style="margin:0 0 1rem;"><a href={`/#${post.data.category}`}>「{post.data.category}」の記事をもっと見る →</a></p>
               <ul class="related-list">
                 {relatedPosts.map((related) => (
                   <li>
