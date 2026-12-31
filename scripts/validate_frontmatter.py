@@ -15,7 +15,7 @@ for path in sorted(glob.glob('src/content/blog/*.md')):
     if (
         not m
         or not re.search(r'^title:\s*\S', m.group(1), re.M)
-        or not re.search(r'^pubDate:\s*\d{4}-\d{2}-\d{2}', m.group(1), re.M)
+        or not re.search(r"^pubDate:\s*['\"]?\d{4}-\d{2}-\d{2}", m.group(1), re.M)
     ):
         bad.append(path)
 
