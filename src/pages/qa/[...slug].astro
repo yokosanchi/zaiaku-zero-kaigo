@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import CareAffiliateBanner from "../../components/CareAffiliateBanner.astro"; import KaigoJJPrBox from "../../components/KaigoJJPrBox.astro"; import IchirouPrBox from "../../components/IchirouPrBox.astro";
 import Logo from "../../components/Logo.astro";
 import Analytics from "../../components/Analytics.astro";
+import SeoHead from "../../components/SeoHead.astro";
 import { pickRelated } from "../../lib/relatedPosts"; import { cleanClaim } from "../../lib/mid-image.mjs";
 import CrossSiteCard from "../../components/CrossSiteCard.astro";
 import
@@ -39,16 +40,18 @@ import { assignEyecatches } from "../../lib/eyecatch.mjs"; const relatedImages =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{post.data.title}</title>
     <meta name="description" content={cleanClaim(post.data.description)} />
-    <meta
-    property="og:image"
-    content={eyecatchUrl(post.data.category,post.slug,1200)}
-    />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SeoHead
+      title={post.data.title}
+      description={cleanClaim(post.data.description)}
+      image={eyecatchUrl(post.data.category, post.slug, 1200)}
+      article={{ datePublished: post.data.pubDate.toISOString(), section: post.data.category }}
+    />
     <Analytics />
   </head>
   <body>

@@ -1,5 +1,6 @@
 ---
 import Analytics from '../components/Analytics.astro';
+import SeoHead from '../components/SeoHead.astro';
 const siteUrl = 'https://zaiaku-zero-kaigo.yokosanchi.workers.dev';
 ---
 <html lang="ja">
@@ -8,7 +9,10 @@ const siteUrl = 'https://zaiaku-zero-kaigo.yokosanchi.workers.dev';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>このサイトについて｜罪悪感ゼロ介護</title>
   <meta name="description" content="家族が全部やる必要はありません。制度とプロに頼って、自分を責めずに済むように。受ける側の当事者が書く、罪悪感ゼロ介護の運営者プロフィールと編集方針。" />
-  <link rel="canonical" href={`${siteUrl}/about/`} />
+  <SeoHead
+    title="このサイトについて｜罪悪感ゼロ介護"
+    description="家族が全部やる必要はありません。制度とプロに頼って、自分を責めずに済むように。受ける側の当事者が書く、罪悪感ゼロ介護の運営者プロフィールと編集方針。"
+  />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

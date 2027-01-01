@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Logo from "../components/Logo.astro"; import { cleanClaim } from "../lib/mid-image.mjs";
 import Analytics from "../components/Analytics.astro";
+import SeoHead from "../components/SeoHead.astro";
 import
 Eyecatch
 from
@@ -71,6 +72,10 @@ const latestDateLabel = latestPost ? jstDateLabel.format(latestPost.data.pubDate
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SeoHead
+      title="罪悪感ゼロ介護 お悩み相談"
+      description="家族が全部やる必要はありません。介護は、制度とプロに頼っていい。受ける側の当事者が、介護するあなたが自分を責めずに頼れるようになる言葉を書いています。"
+    />
     <Analytics />
   </head>
   <body>
