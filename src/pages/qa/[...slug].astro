@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render(); const showKaigoJJPr = post.data.kaigo_jj_pr || ["kaigo-tenshoku-shunyu-sagaru-kazoku-zaoaku-kan", "kaigo-seishain-yameru-part-henkou-zaiakukan", "kaigo-shigoto-ryouritsu-genkai-yameru-mae-ni"].includes(post.slug);
+const { Content, headings } = await post.render(); const tocHeadings = headings.filter((heading) => heading.depth === 2); const showKaigoJJPr = post.data.kaigo_jj_pr || ["kaigo-tenshoku-shunyu-sagaru-kazoku-zaoaku-kan", "kaigo-seishain-yameru-part-henkou-zaiakukan", "kaigo-shigoto-ryouritsu-genkai-yameru-mae-ni"].includes(post.slug);
 
 const showIchirouPr = !showKaigoJJPr && (post.data.ichirou_pr || ["kaigo-jihi-houmonkaigo-tanomu-zaakukan", "kaigo-ikinuki-dekinai-zaiakukan-nakusu-houhou", "yakan-houmonkaigo-helper-zaakukan", "kaigochu-ryoko-iku-zaiakukan-oya-o-oite", "houmonkaigo-helper-besshitsu-yasumu-zaiakukan"].includes(post.slug)); const cleanTitle = (title: string) =>
   title.replace(/(?:\s*【[^】]*】)+\s*$/, "").trim();
@@ -69,7 +69,7 @@ import { assignEyecatches } from "../../lib/eyecatch.mjs"; const relatedImages =
       />
       <main>
         <article>
-          <Content />
+          {tocHeadings.length >= 3 && (<nav class="article-toc" aria-label="この記事の目次"><p class="article-toc-title">読みたいところへ</p><ol>{tocHeadings.map((heading) => (<li><a href={`#${heading.slug}`}>{heading.text}</a></li>))}</ol></nav>)}<Content /><script is:inline>const toc=document.querySelector('.article-toc');const articleTitle=document.querySelector('article h1');if(toc&&articleTitle)articleTitle.after(toc);</script>
         </article> {showKaigoJJPr && <KaigoJJPrBox />} {showIchirouPr && <IchirouPrBox slug={post.slug} />}
         <CareAffiliateBanner conversionType={post.data.conversion_type} />
         {
@@ -180,7 +180,7 @@ import { assignEyecatches } from "../../lib/eyecatch.mjs"; const relatedImages =
     padding-left: 0.6rem;
   }
 
-  .related {
+  .article-toc{margin:1rem 0 1.5rem;padding:.85rem 1rem;border:1px solid #e8dcc4;border-radius:12px;background:#fffdf7}.article-toc-title{margin:0 0 .45rem;font-size:.9rem;font-weight:700;color:#7c4a12}.article-toc ol{margin:0;padding-left:1.25rem}.article-toc li{margin:.25rem 0;line-height:1.5}.article-toc a{color:#3d3527;text-decoration:none}.article-toc a:hover,.article-toc a:focus{text-decoration:underline;text-underline-offset:3px}article :global(h2[id]){scroll-margin-top:1rem}.related {
     margin-top: 3rem;
     padding-top: 1.5rem;
     border-top: 2px solid #e8dcc4;
